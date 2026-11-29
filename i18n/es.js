@@ -241,6 +241,7 @@ window.FT_I18N.es = {
   f_ok_title: "Recibimos tus datos",
   f_ok_msg: "Gracias, {name}. Te contactaremos para coordinar la demostración.",
   f_ok_again: "Enviar otro mensaje",
+  f_consent: "Acepto el tratamiento de mis datos para responder esta consulta.",
   f_ok_demo: "Versión demostrativa: por ahora los datos no se envían a ningún servidor.",
 
   ft_tagline: "Monitoreo de la cadena de frío en el transporte terrestre de alimentos perecibles.",

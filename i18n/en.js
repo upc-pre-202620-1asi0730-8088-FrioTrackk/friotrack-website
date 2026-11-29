@@ -240,6 +240,7 @@ window.FT_I18N.en = {
   f_ok_title: "We got your details",
   f_ok_msg: "Thank you, {name}. We'll get in touch to schedule the demo.",
   f_ok_again: "Send another message",
+  f_consent: "I accept use of my details to answer this inquiry.",
   f_ok_demo: "Demo version: for now the data is not sent to any server.",
 
   ft_tagline: "Cold chain monitoring for the ground transport of perishable food.",
