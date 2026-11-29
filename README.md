@@ -58,13 +58,13 @@ Revisa ambos perfiles y el registro desde los CTA, teclado y Escape en el select
 
 ## Configuración y publicación
 
-Edita `assets/js/config.js` para cambiar `applicationUrl`, `contactEndpoint` o los precios referenciales. Usa únicamente configuración pública. Mantén las mismas claves en los diccionarios. Si cambia la URL pública de la landing, actualiza `og:image` en `index.html`.
+Edita `assets/js/config.js` para cambiar `applicationUrl`, `contactEndpoint` o los precios referenciales. Usa únicamente configuración pública: `public-endpoints.js` acepta HTTPS para servicios publicados y HTTP solo para `localhost` durante el desarrollo. Las URL con credenciales, puertos públicos o protocolos inseguros se ignoran y el formulario vuelve al modo demostrativo. Mantén las mismas claves en los diccionarios. Si cambia la URL pública de la landing, actualiza `og:image` en `index.html`.
 
 ### Videos de producto y equipo
 
 `videos.product.youtubeUrl` y `videos.team.youtubeUrl` aceptan únicamente enlaces HTTPS de YouTube con un identificador válido. La configuración contiene los videos publicados de AV2; cada tarjeta se muestra cuando su URL es válida. `streamUrl` permite registrar la referencia institucional que se incorporará al reporte; no se incrusta el Stream privado en el sitio público.
 
-El reproductor se crea con `youtube-nocookie.com` después de pulsar Reproducir. No se cargan iframes vacíos ni videos de ejemplo. Los títulos y botones son bilingües. La visibilidad de cada tarjeta depende de que su enlace de configuración sea válido.
+El reproductor se crea con `youtube-nocookie.com` después de pulsar Reproducir y usa carga diferida. No se cargan iframes vacíos ni videos de ejemplo. Los títulos y botones son bilingües. La visibilidad de cada tarjeta depende de que su enlace de configuración sea válido.
 
 Publica los HTML, `assets/` e `i18n/` en `/landing/` del hosting estático, preservando los archivos de la SPA en la raíz. El sitio también está publicado en GitHub Pages.
 
