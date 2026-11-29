@@ -7,12 +7,12 @@ HTML, CSS y JavaScript puros, sin dependencias ni compilación. Implementa el di
 ## Producto y alcance
 
 - [Landing publicada en Azure](https://friotracktb1bce6db1b.z22.web.core.windows.net/landing/).
-- [Landing publicada en GitHub Pages](https://upc-pre-202620-1asi0730-8088-friotrackk.github.io/friotrack-landing/).
+- [Landing publicada en GitHub Pages](https://upc-pre-202620-1asi0730-8088-friotrackk.github.io/friotrack-website/).
 - [Aplicación SPA](https://friotracktb1bce6db1b.z22.web.core.windows.net/).
-- [Repositorio de la SPA](https://github.com/upc-pre-202620-1asi0730-8088-FrioTrackk/friotrack-frontend).
-- [Repositorio de la API](https://github.com/upc-pre-202620-1asi0730-8088-FrioTrackk/friotrack-api).
+- [Repositorio de la SPA](https://github.com/upc-pre-202620-1asi0730-8088-FrioTrackk/friotrack-webapp).
+- [Repositorio de la API](https://github.com/upc-pre-202620-1asi0730-8088-FrioTrackk/friotrack-platform).
 
-La versión AV2 está publicada en GitHub Pages y Azure. El [recibo de publicación](https://github.com/upc-pre-202620-1asi0730-8088-FrioTrackk/friotrack-frontend/blob/main/docs/redeployment-landing.json) identifica el artefacto y la revisión de fuentes publicados en Azure.
+La versión AV2 está publicada en GitHub Pages y Azure. El [recibo de publicación](https://github.com/upc-pre-202620-1asi0730-8088-FrioTrackk/friotrack-webapp/blob/main/docs/redeployment-landing.json) identifica el artefacto y la revisión de fuentes publicados en Azure.
 
 El inicio de sesión abre la aplicación por perfil (`coordinator` o `cargo-client`) conservando el idioma (`es` o `en`). El registro público conduce a una cuenta de cliente de carga. La API decide los permisos; seleccionar un perfil en un enlace no otorga acceso de coordinador. La landing no solicita ni guarda contraseñas.
 
@@ -62,7 +62,7 @@ Edita `assets/js/config.js` para cambiar `applicationUrl`, `contactEndpoint` o l
 
 ### Videos de producto y equipo
 
-`videos.product.youtubeUrl` y `videos.team.youtubeUrl` aceptan únicamente enlaces HTTPS de YouTube con un identificador válido. Sus valores iniciales son `null`: la sección y las tarjetas no se muestran mientras no exista una URL publicada válida. `streamUrl` permite registrar la referencia institucional que se incorporará al reporte; no se incrusta el Stream privado en el sitio público.
+`videos.product.youtubeUrl` y `videos.team.youtubeUrl` aceptan únicamente enlaces HTTPS de YouTube con un identificador válido. La configuración contiene los videos publicados de AV2; cada tarjeta se muestra cuando su URL es válida. `streamUrl` permite registrar la referencia institucional que se incorporará al reporte; no se incrusta el Stream privado en el sitio público.
 
 El reproductor se crea con `youtube-nocookie.com` después de pulsar Reproducir. No se cargan iframes vacíos ni videos de ejemplo. Los títulos y botones son bilingües. La visibilidad de cada tarjeta depende de que su enlace de configuración sea válido.
 
@@ -80,3 +80,5 @@ Los mensajes de *commit* siguen Conventional Commits (`feat:`, `fix:`, `docs:`, 
 
 Consulta [CONTRIBUTING.md](CONTRIBUTING.md) para el flujo de revisión y releases. Cada integrante registra aportes reales con su propia identidad y adjunta evidencias de validación.
 
+
+La página de términos y privacidad identifica el uso académico, los datos y los servicios externos. El formulario exige aceptar su tratamiento y conserva el aviso de demostración mientras no exista receptor configurado. Los iconos abren Instagram, el video del producto en YouTube y la organización en GitHub. Instagram enlaza su portal general; no se presenta como un perfil propio de FríoTrack.

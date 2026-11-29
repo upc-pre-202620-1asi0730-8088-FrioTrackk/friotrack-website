@@ -6,7 +6,6 @@
   /* ---------- Configuración editable ---------- */
   // Precios referenciales en soles (PEN). Anual = 10 meses (2 meses gratis).
   var PLANS = window.FT_CONFIG.plans;
-  // Cuando exista un backend, coloca aquí la URL a la que se enviará el formulario de contacto.
   var CONTACT_ENDPOINT = window.FT_CONFIG.contactEndpoint;
 
   var FT = window.FT;
@@ -195,6 +194,7 @@
 
     var payload = {};
     new FormData(form).forEach(function (v, k) { payload[k] = v; });
+    payload.consent = form.elements.consent.checked;
 
     var done = function () {
       lastContactName = payload.name.trim().split(/\s+/)[0];
