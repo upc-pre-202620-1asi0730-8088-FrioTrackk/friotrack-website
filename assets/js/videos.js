@@ -34,7 +34,10 @@
     button.addEventListener('click', function () {
       if (player.querySelector('iframe')) return;
       var iframe = document.createElement('iframe');
-      iframe.src = 'https://www.youtube-nocookie.com/embed/' + id;
+      var source = new URL('https://www.youtube-nocookie.com/embed/' + id);
+      source.searchParams.set('hl', window.FT.lang);
+      source.searchParams.set('cc_lang_pref', window.FT.lang);
+      iframe.src = source.href;
       iframe.title = window.FT.t('videos_' + kind + '_title');
       iframe.allow = 'encrypted-media; picture-in-picture; fullscreen';
       iframe.allowFullscreen = true;

@@ -643,6 +643,28 @@
         </section>
 
         <!-- CONTACTO -->
+        <section id="faq" class="section" aria-labelledby="faq-title">
+            <div class="wrap faq-list">
+                <h2 id="faq-title" data-i18n="faq_title">Preguntas frecuentes</h2>
+                <details>
+                    <summary data-i18n="faq_old_q">¿Qué indica una lectura antigua?</summary>
+                    <p data-i18n="faq_old_a">La lectura describe las condiciones a la hora registrada. Revisa su fecha antes de usarla para tomar una decisión sobre el viaje.</p>
+                </details>
+                <details>
+                    <summary data-i18n="faq_signal_q">¿Qué significa una alerta de pérdida de señal?</summary>
+                    <p data-i18n="faq_signal_a">Indica una interrupción de comunicación. Revisa la hora de la última lectura y espera una nueva medición para conocer las condiciones más recientes.</p>
+                </details>
+                <details>
+                    <summary data-i18n="faq_action_q">¿Qué pasa después de registrar una acción correctiva?</summary>
+                    <p data-i18n="faq_action_a">La alerta queda atendida y la acción figura en el historial. Una lectura posterior con temperatura y humedad dentro de sus rangos confirma la recuperación térmica.</p>
+                </details>
+                <details>
+                    <summary data-i18n="faq_expiry_q">¿FríoTrack gestiona fechas de vencimiento de productos?</summary>
+                    <p data-i18n="faq_expiry_a">FríoTrack registra condiciones, alertas e historial durante el transporte refrigerado. La gestión de inventario y vencimientos queda fuera de este alcance.</p>
+                </details>
+            </div>
+        </section>
+
         <section id="contact" class="section contact">
             <div class="contact-bg" aria-hidden="true"><span class="orb orb-a"></span><span class="frost-grid"></span></div>
             <div class="wrap contact-grid">
@@ -662,19 +684,19 @@
                     <form id="contactForm" novalidate>
                         <div class="field">
                             <label for="ctName" data-i18n="f_name">Nombres y apellidos</label>
-                            <input type="text" id="ctName" name="name" autocomplete="name" required data-i18n-placeholder="f_name_ph" placeholder="Ej. Juan Pérez">
+                            <input type="text" id="ctName" name="name" autocomplete="name" required maxlength="140" data-i18n-placeholder="f_name_ph" placeholder="Ej. Juan Pérez">
                         </div>
                         <div class="field">
                             <label for="ctCompany" data-i18n="f_company">Empresa o razón social</label>
-                            <input type="text" id="ctCompany" name="company" autocomplete="organization" required data-i18n-placeholder="f_company_ph" placeholder="Ej. Transportes Andinos S.A.C.">
+                            <input type="text" id="ctCompany" name="company" autocomplete="organization" required maxlength="180" data-i18n-placeholder="f_company_ph" placeholder="Ej. Transportes Andinos S.A.C.">
                         </div>
                         <div class="field">
                             <label for="ctEmail" data-i18n="f_email">Correo electrónico</label>
-                            <input type="email" id="ctEmail" name="email" autocomplete="email" required data-i18n-placeholder="f_email_ph" placeholder="nombre@empresa.com">
+                            <input type="email" id="ctEmail" name="email" autocomplete="email" required maxlength="140" data-i18n-placeholder="f_email_ph" placeholder="nombre@empresa.com">
                         </div>
                         <div class="field">
                             <label for="ctPhone" data-i18n="f_phone">Celular</label>
-                            <input type="tel" id="ctPhone" name="phone" autocomplete="tel" inputmode="tel" required data-i18n-placeholder="f_phone_ph" placeholder="+51 999 888 777">
+                            <input type="tel" id="ctPhone" name="phone" autocomplete="tel" inputmode="tel" required maxlength="32" pattern="\+?[0-9]+" data-i18n-placeholder="f_phone_ph" placeholder="+51 999 888 777">
                         </div>
                         <div class="field">
                             <label for="ctRole" data-i18n="f_role">Soy…</label>
@@ -686,7 +708,7 @@
                                 <option value="other" data-i18n="r_other">Otro</option>
                             </select>
                         </div>
-                        <div class="contact-consent"><input id="ctConsent" name="consent" type="checkbox" required><label for="ctConsent"><span data-i18n="f_consent">Acepto el tratamiento de mis datos para responder esta consulta.</span> <a href="Terms-and-Condition.html#datos" target="_blank" rel="noopener noreferrer" data-i18n="ft_data">Protección de datos</a></label></div>
+                        <div class="contact-consent"><input id="ctConsent" name="consent" type="checkbox" required><label for="ctConsent"><span data-i18n="f_consent">Acepto el tratamiento de mis datos para responder esta consulta.</span> <a href="Terms-and-Condition.html#datos" target="_blank" rel="noopener noreferrer" data-i18n="ft_data" data-lang-link>Protección de datos</a></label></div>
                         <button type="submit" class="btn btn-primary btn-block" data-i18n="f_submit">Enviar mensaje</button>
                         <p class="form-error" id="contactError" role="alert" data-i18n="f_error" hidden>No se pudo enviar el mensaje. Conservamos tus datos en el formulario para que vuelvas a intentarlo.</p>
                     </form>
@@ -720,13 +742,14 @@
                     <li><a href="#steps" data-i18n="nav_how">Cómo funciona</a></li>
                     <li><a href="#segments" data-i18n="nav_who">Para quién</a></li>
                     <li><a href="#pricing" data-i18n="nav_pricing">Planes</a></li>
+                    <li><a href="#faq" data-i18n="faq_title">Preguntas frecuentes</a></li>
                 </ul>
             </div>
             <div class="footer-links">
-                <nav class="social-links" aria-label="Social media">
-                    <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
-                    <a href="https://www.youtube.com/watch?v=t8ZrSPgQvr0" target="_blank" rel="noopener noreferrer" aria-label="FríoTrack YouTube" title="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg></a>
-                    <a href="https://github.com/upc-pre-202620-1asi0730-8088-FrioTrackk" target="_blank" rel="noopener noreferrer" aria-label="BlackStartup GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 21v-3c-4 1-5-2-6-2m14 5v-4c0-1-.3-1.7-1-2 3-.4 5-1.6 5-5 0-1-.3-2-1-3 .2-.8.2-2-.3-3-2-.1-3 1-3 1a12 12 0 0 0-7.4 0S7 4 5.3 4C4.8 5 4.8 6.2 5 7c-.7 1-1 2-1 3 0 3.4 2 4.6 5 5-.7.3-1 1-1 2"/></svg></a>
+                <nav class="social-links" aria-label="Redes y repositorios" data-i18n-aria="social_nav">
+                    <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (portal general)" data-i18n-aria="social_instagram" data-i18n-title="social_instagram" title="Instagram (portal general)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+                    <a href="https://www.youtube.com/watch?v=t8ZrSPgQvr0" target="_blank" rel="noopener noreferrer" aria-label="Video de FríoTrack en YouTube" data-i18n-aria="social_youtube" title="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg></a>
+                    <a href="https://github.com/upc-pre-202620-1asi0730-8088-FrioTrackk" target="_blank" rel="noopener noreferrer" aria-label="Repositorios de BlackStartup en GitHub" data-i18n-aria="social_github" title="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 21v-3c-4 1-5-2-6-2m14 5v-4c0-1-.3-1.7-1-2 3-.4 5-1.6 5-5 0-1-.3-2-1-3 .2-.8.2-2-.3-3-2-.1-3 1-3 1a12 12 0 0 0-7.4 0S7 4 5.3 4C4.8 5 4.8 6.2 5 7c-.7 1-1 2-1 3 0 3.4 2 4.6 5 5-.7.3-1 1-1 2"/></svg></a>
                 </nav>
                 <h3 data-i18n="ft_company">Empresa</h3>
                 <ul>
@@ -740,8 +763,8 @@
             <div class="footer-links">
                 <h3 data-i18n="ft_legal">Legal</h3>
                 <ul>
-                    <li><a href="Terms-and-Condition.html" data-i18n="ft_terms">Términos y condiciones</a></li>
-                    <li><a href="Terms-and-Condition.html#datos" data-i18n="ft_data">Protección de datos</a></li>
+                    <li><a href="Terms-and-Condition.html" data-i18n="ft_terms" data-lang-link>Términos y condiciones</a></li>
+                    <li><a href="Terms-and-Condition.html#datos" data-i18n="ft_data" data-lang-link>Protección de datos</a></li>
                 </ul>
             </div>
         </div>

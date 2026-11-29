@@ -16,12 +16,16 @@
   var dict = window.FT_I18N || {};
   var current = DEFAULT_LANG;
 
+  function supports(lang) {
+    return Object.prototype.hasOwnProperty.call(LOCALES, lang) && Object.prototype.hasOwnProperty.call(dict, lang);
+  }
+
   function detect() {
     var requested = new URLSearchParams(location.search).get('lang');
-    if (requested && dict[requested]) return requested;
+    if (supports(requested)) return requested;
     var saved = null;
     try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) { /* storage bloqueado */ }
-    if (saved && dict[saved]) return saved;
+    if (supports(saved)) return saved;
     return DEFAULT_LANG;
   }
 
@@ -55,6 +59,11 @@
     document.querySelectorAll('[data-lang-block]').forEach(function (el) {
       el.hidden = el.getAttribute('data-lang-block') !== current;
     });
+    document.querySelectorAll('[data-lang-link]').forEach(function (link) {
+      var url = new URL(link.href);
+      url.searchParams.set('lang', current);
+      link.href = url.href;
+    });
 
     var titleKey = document.documentElement.getAttribute('data-title-key') || 'meta_title';
     document.title = t(titleKey);
@@ -83,7 +92,7 @@
   }
 
   function setLang(lang) {
-    if (!dict[lang]) return;
+    if (!supports(lang)) return;
     current = lang;
     try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* ignorar */ }
     apply();
@@ -106,9 +115,10 @@
 
   current = detect();
   apply();
-  // Los ids de los bloques por idioma se asignan aquí, así que se repite el salto al ancla de la URL
   if (location.hash.length > 1) {
-    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    var anchor = location.hash.slice(1);
+    try { anchor = decodeURIComponent(anchor); } catch (e) { /* unescaped fragments can still match an id */ }
+    var target = document.getElementById(anchor);
     if (target) target.scrollIntoView();
   }
 
