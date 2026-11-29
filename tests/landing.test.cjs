@@ -106,7 +106,7 @@ function videoContext(product, team) {
     return card;
   });
   const section = { hidden: true, querySelectorAll: selector => selector === '[data-video]' ? cards : created };
-  const context = { URL, window: { FT_CONFIG: { videos: { product: { youtubeUrl: product }, team: { youtubeUrl: team } } }, FT: { t: key => language + ':' + key } },
+  const context = { URL, window: { FT_CONFIG: { videos: { product: { youtubeUrl: product }, team: { youtubeUrl: team } } }, FT: { t: key => language + ':' + key, get lang() { return language; } } },
     document: { getElementById: () => section, addEventListener: (name, callback) => { events[name] = callback; }, createElement: () => { const iframe = { setAttribute: (name, value) => { iframe[name] = value; }, focus: () => {} }; created.push(iframe); return iframe; } } };
   vm.createContext(context);vm.runInContext(script('assets/js/videos.js'), context);
   return { cards, section, created, changeLanguage: value => { language = value; events['ft:lang'](); } };
@@ -130,11 +130,20 @@ test('a published video loads a privacy-domain iframe only after its play button
     assert.equal(card.link.href, 'https://www.youtube.com/watch?v=abcdefghijk');
     card.button.click();card.button.click();
     assert.equal(context.created.length, 1);
-    assert.equal(context.created[0].src, 'https://www.youtube-nocookie.com/embed/abcdefghijk');
+    assert.equal(context.created[0].src, 'https://www.youtube-nocookie.com/embed/abcdefghijk?hl=en&cc_lang_pref=en');
     assert.equal(card.button.hidden, true);
     context.changeLanguage('es');
     assert.equal(context.created[0].title, 'es:videos_product_title');
   }
+});
+
+test('starting a video in Spanish requests Spanish player controls and captions when available', () => {
+  const context = videoContext('https://youtu.be/abcdefghijk', null);
+  context.changeLanguage('es');
+  context.cards[0].button.click();
+  const player = new URL(context.created[0].src);
+  assert.equal(player.searchParams.get('hl'), 'es');
+  assert.equal(player.searchParams.get('cc_lang_pref'), 'es');
 });
 
 test('the production configuration uses the published product video without sample videos or a contact delivery claim', () => {
@@ -144,7 +153,7 @@ test('the production configuration uses the published product video without samp
   assert.equal(product.section.hidden, false);
   assert.equal(product.created.length, 0);
   product.cards[0].button.click();
-  assert.equal(product.created[0].src, 'https://www.youtube-nocookie.com/embed/t8ZrSPgQvr0');
+  assert.equal(product.created[0].src, 'https://www.youtube-nocookie.com/embed/t8ZrSPgQvr0?hl=en&cc_lang_pref=en');
   assert.equal(new URL(context.window.FT_CONFIG.videos.product.streamUrl).hostname, 'upcedupe-my.sharepoint.com');
   assert.equal(context.window.FT_CONFIG.videos.team.youtubeUrl, 'https://youtu.be/KHjfFKsW7j0');
   assert.equal(context.window.FT_CONFIG.contactEndpoint, null);
