@@ -174,13 +174,15 @@
   var success = $('contactSuccess');
   var contactError = $('contactError');
   var submitButton = form.querySelector('[type="submit"]');
+  var contactResultTitle = $('contactResultTitle');
+  contactResultTitle.tabIndex = -1;
   var lastContactName = '';
   var sending = false;
   $('contactNotice').hidden = !!CONTACT_ENDPOINT;
 
   function renderContactResult() {
-    $('contactResultTitle').setAttribute('data-i18n', CONTACT_ENDPOINT ? 'f_ok_title' : 'f_demo_title');
-    $('contactResultTitle').textContent = FT.t(CONTACT_ENDPOINT ? 'f_ok_title' : 'f_demo_title');
+    contactResultTitle.setAttribute('data-i18n', CONTACT_ENDPOINT ? 'f_ok_title' : 'f_demo_title');
+    contactResultTitle.textContent = FT.t(CONTACT_ENDPOINT ? 'f_ok_title' : 'f_demo_title');
     $('contactSuccessMsg').textContent = FT.t(CONTACT_ENDPOINT ? 'f_ok_msg' : 'f_demo_msg', { name: lastContactName });
   }
   document.addEventListener('ft:lang', renderContactResult);
@@ -202,6 +204,7 @@
       $('contactDemo').hidden = !!CONTACT_ENDPOINT; // sin backend, se avisa que es una demostración
       form.hidden = true;
       success.hidden = false;
+      contactResultTitle.focus();
     };
 
     if (CONTACT_ENDPOINT) {
@@ -221,6 +224,7 @@
         sending = false;
         submitButton.disabled = false;
         form.removeAttribute('aria-busy');
+        if (!contactError.hidden && document.activeElement === document.body) submitButton.focus();
       });
     } else {
       done(); // sin backend: solo confirma en pantalla
@@ -231,5 +235,6 @@
     form.classList.remove('was-validated');
     form.hidden = false;
     success.hidden = true;
+    form.elements.name.focus();
   });
 })();
