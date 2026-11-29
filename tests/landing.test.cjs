@@ -57,6 +57,44 @@ test('translation dictionaries have matching keys and every HTML translation exi
   }
 });
 
+test('the demo simulator stays paused off screen after a tab becomes visible', () => {
+  const listeners = {};
+  let intersection;
+  let activeTimers = 0;
+  const node = () => ({
+    setAttribute() {}, appendChild() {}, addEventListener() {}, classList: { add() {} },
+  });
+  const document = {
+    hidden: false,
+    getElementById: node,
+    createElementNS: node,
+    addEventListener: (event, listener) => { listeners[event] = listener; },
+  };
+  const IntersectionObserver = function (callback) {
+    intersection = callback;
+    this.observe = () => {};
+  };
+  const FT = { t: key => key, num: String };
+  const context = {
+    document, FT, window: { FT, IntersectionObserver },
+    IntersectionObserver,
+    setInterval() { activeTimers++; return 1; },
+    clearInterval() { activeTimers--; },
+  };
+  vm.runInNewContext(script('assets/js/hero-sim.js'), context);
+  intersection([{ isIntersecting: true }]);
+  assert.equal(activeTimers, 1);
+  intersection([{ isIntersecting: false }]);
+  assert.equal(activeTimers, 0);
+  document.hidden = true;
+  listeners.visibilitychange();
+  document.hidden = false;
+  listeners.visibilitychange();
+  assert.equal(activeTimers, 0);
+  intersection([{ isIntersecting: true }]);
+  assert.equal(activeTimers, 1);
+});
+
 function videoContext(product, team) {
   const events = {}, created = [];
   let language = 'en';

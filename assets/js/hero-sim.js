@@ -155,8 +155,10 @@
     renderChart();
   }
 
+  var observedInViewport = !('IntersectionObserver' in window);
+
   function start() {
-    if (reduceMotion || timer || document.hidden) return;
+    if (reduceMotion || timer || document.hidden || !observedInViewport) return;
     timer = setInterval(tick, TICK_MS);
   }
   function stop() {
@@ -182,7 +184,8 @@
   });
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (entries) {
-      if (entries[0].isIntersecting) start(); else stop();
+      observedInViewport = entries[0].isIntersecting;
+      if (observedInViewport) start(); else stop();
     }, { threshold: 0.15 }).observe(root);
   } else {
     start();
