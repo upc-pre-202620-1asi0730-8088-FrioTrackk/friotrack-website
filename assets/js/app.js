@@ -54,7 +54,8 @@
 
   function openModal(mode) {
     isLogin = mode === 'login';
-    lastFocus = document.activeElement;
+    var trigger = document.activeElement;
+    lastFocus = menu.classList.contains('open') && menu.contains(trigger) ? burger : trigger;
     setMenu(false);
     renderAuth();
     modal.hidden = false;
