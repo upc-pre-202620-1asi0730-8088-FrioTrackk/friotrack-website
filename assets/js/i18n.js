@@ -115,7 +115,6 @@
 
   current = detect();
   apply();
-  // Los ids de los bloques por idioma se asignan aquí, así que se repite el salto al ancla de la URL
   if (location.hash.length > 1) {
     var anchor = location.hash.slice(1);
     try { anchor = decodeURIComponent(anchor); } catch (e) { /* unescaped fragments can still match an id */ }

@@ -204,7 +204,7 @@
     var done = function () {
       lastContactName = payload.name.trim().split(/\s+/)[0];
       renderContactResult();
-      $('contactDemo').hidden = !!CONTACT_ENDPOINT; // sin backend, se avisa que es una demostración
+      $('contactDemo').hidden = !!CONTACT_ENDPOINT;
       form.hidden = true;
       success.hidden = false;
       contactResultTitle.focus();
@@ -230,7 +230,7 @@
         if (!contactError.hidden && document.activeElement === document.body) submitButton.focus();
       });
     } else {
-      done(); // sin backend: solo confirma en pantalla
+      done();
     }
   });
   $('contactAgain').addEventListener('click', function () {
