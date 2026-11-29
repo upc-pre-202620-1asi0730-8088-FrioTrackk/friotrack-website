@@ -7,7 +7,7 @@
     try {
       var url = new URL(value.trim());
       var local = url.hostname === 'localhost' || url.hostname === '127.0.0.1';
-      if (url.username || url.password || url.port || (!local && url.protocol !== 'https:') || (local && !['http:', 'https:'].includes(url.protocol))) return null;
+      if (url.username || url.password || (!local && url.port) || (!local && url.protocol !== 'https:') || (local && !['http:', 'https:'].includes(url.protocol))) return null;
       return url.href;
     } catch (error) {
       return null;
