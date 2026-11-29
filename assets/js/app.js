@@ -216,7 +216,8 @@
       form.setAttribute('aria-busy', 'true');
       fetch(CONTACT_ENDPOINT, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        credentials: 'omit',
+        headers: { 'Accept': 'application/json', 'Accept-Language': FT.locale, 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       }).then(function (response) {
         if (!response.ok) throw new Error('contact-rejected');
