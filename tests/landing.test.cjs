@@ -6,12 +6,12 @@ const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
 const script = name => fs.readFileSync(path.join(root, name), 'utf8');
 
-function languageContext({ query = '', saved = null, browser = 'es-PE', blockedStorage = false } = {}) {
+function languageContext({ query = '', saved = null, browser = 'es-PE', hash = '', blockedStorage = false } = {}) {
   const element = { lang: '', getAttribute: () => null };
-  const context = { window: {}, URLSearchParams, location: { search: query, hash: '' }, navigator: { language: browser }, console,
+  const context = { window: {}, URLSearchParams, location: { search: query, hash }, navigator: { language: browser }, console,
     localStorage: { getItem() { if (blockedStorage) throw Error('blocked'); return saved; }, setItem(key, value) { if (blockedStorage) throw Error('blocked'); saved = value; } },
     CustomEvent: function (type, options) { this.type = type; this.detail = options.detail; },
-    document: { documentElement: element, querySelectorAll: () => [], querySelector: () => null, dispatchEvent: () => {}, addEventListener: () => {} } };
+    document: { documentElement: element, getElementById: () => null, querySelectorAll: () => [], querySelector: () => null, dispatchEvent: () => {}, addEventListener: () => {} } };
   vm.createContext(context);
   for (const file of ['i18n/es.js', 'i18n/en.js', 'assets/js/i18n.js']) vm.runInContext(script(file), context);
   return context;
@@ -34,6 +34,16 @@ test('explicit language overrides saved choice; saved Spanish uses the Latin Ame
   assert.equal(context.document.documentElement.lang, 'es-419');
   context.window.FT.setLang('en');
   assert.equal(context.document.documentElement.lang, 'en-US');
+});
+
+test('malformed links preserve the selected language and leave switching available', () => {
+  const context = languageContext({ query: '?lang=constructor', saved: 'es', hash: '#%E0%A4' });
+  assert.equal(context.window.FT.lang, 'es');
+  context.window.FT.setLang('toString');
+  assert.equal(context.window.FT.lang, 'es');
+  context.window.FT.setLang('en');
+  assert.equal(context.document.documentElement.lang, 'en-US');
+  assert.equal(languageContext({ saved: '__proto__' }).window.FT.lang, 'en');
 });
 
 test('translation dictionaries have matching keys and every HTML translation exists', () => {
