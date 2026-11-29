@@ -131,6 +131,7 @@ test('a published video loads a privacy-domain iframe only after its play button
     card.button.click();card.button.click();
     assert.equal(context.created.length, 1);
     assert.equal(context.created[0].src, 'https://www.youtube-nocookie.com/embed/abcdefghijk?hl=en&cc_lang_pref=en');
+    assert.equal(context.created[0].loading, 'lazy');
     assert.equal(card.button.hidden, true);
     context.changeLanguage('es');
     assert.equal(context.created[0].title, 'es:videos_product_title');
