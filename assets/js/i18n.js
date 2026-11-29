@@ -59,6 +59,11 @@
     document.querySelectorAll('[data-lang-block]').forEach(function (el) {
       el.hidden = el.getAttribute('data-lang-block') !== current;
     });
+    document.querySelectorAll('[data-lang-link]').forEach(function (link) {
+      var url = new URL(link.href);
+      url.searchParams.set('lang', current);
+      link.href = url.href;
+    });
 
     var titleKey = document.documentElement.getAttribute('data-title-key') || 'meta_title';
     document.title = t(titleKey);
