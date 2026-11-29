@@ -34,22 +34,22 @@
 
   /* ---------- 3. Enlace activo del menú ---------- */
   var links = Array.prototype.slice.call(document.querySelectorAll('.main-nav a[href^="#"]'));
-  var byId = {};
-  links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
-  var targets = ['hero', 'about', 'features', 'pricing', 'team', 'contact']
-    .map(function (id) { return document.getElementById(id); })
+  var targets = links
+    .map(function (link) { return document.getElementById(link.getAttribute('href').slice(1)); })
     .filter(Boolean);
 
   if ('IntersectionObserver' in window && targets.length) {
-    var current = null;
+    var visibleIds = new Set();
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (entry.isIntersecting) current = entry.target.id;
+        if (entry.isIntersecting) visibleIds.add(entry.target.id);
+        else visibleIds.delete(entry.target.id);
       });
+      var current = targets.find(function (target) { return visibleIds.has(target.id); });
       links.forEach(function (a) {
-        var on = a.getAttribute('href') === '#' + current;
+        var on = !!current && a.getAttribute('href') === '#' + current.id;
         a.classList.toggle('is-active', on);
-        if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+        if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     targets.forEach(function (t) { spy.observe(t); });
