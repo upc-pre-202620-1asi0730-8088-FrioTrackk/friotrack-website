@@ -192,6 +192,8 @@
     if (sending) return;
     contactError.hidden = true;
     form.classList.add('was-validated');
+    form.elements.name.value = form.elements.name.value.trim();
+    form.elements.company.value = form.elements.company.value.trim();
     if (!form.checkValidity()) { form.reportValidity(); return; }
 
     var payload = {};

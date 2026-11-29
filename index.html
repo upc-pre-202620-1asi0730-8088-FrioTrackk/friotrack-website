@@ -662,19 +662,19 @@
                     <form id="contactForm" novalidate>
                         <div class="field">
                             <label for="ctName" data-i18n="f_name">Nombres y apellidos</label>
-                            <input type="text" id="ctName" name="name" autocomplete="name" required data-i18n-placeholder="f_name_ph" placeholder="Ej. Juan Pérez">
+                            <input type="text" id="ctName" name="name" autocomplete="name" required maxlength="140" data-i18n-placeholder="f_name_ph" placeholder="Ej. Juan Pérez">
                         </div>
                         <div class="field">
                             <label for="ctCompany" data-i18n="f_company">Empresa o razón social</label>
-                            <input type="text" id="ctCompany" name="company" autocomplete="organization" required data-i18n-placeholder="f_company_ph" placeholder="Ej. Transportes Andinos S.A.C.">
+                            <input type="text" id="ctCompany" name="company" autocomplete="organization" required maxlength="180" data-i18n-placeholder="f_company_ph" placeholder="Ej. Transportes Andinos S.A.C.">
                         </div>
                         <div class="field">
                             <label for="ctEmail" data-i18n="f_email">Correo electrónico</label>
-                            <input type="email" id="ctEmail" name="email" autocomplete="email" required data-i18n-placeholder="f_email_ph" placeholder="nombre@empresa.com">
+                            <input type="email" id="ctEmail" name="email" autocomplete="email" required maxlength="140" data-i18n-placeholder="f_email_ph" placeholder="nombre@empresa.com">
                         </div>
                         <div class="field">
                             <label for="ctPhone" data-i18n="f_phone">Celular</label>
-                            <input type="tel" id="ctPhone" name="phone" autocomplete="tel" inputmode="tel" required data-i18n-placeholder="f_phone_ph" placeholder="+51 999 888 777">
+                            <input type="tel" id="ctPhone" name="phone" autocomplete="tel" inputmode="tel" required maxlength="32" pattern="\+?[0-9]+" data-i18n-placeholder="f_phone_ph" placeholder="+51 999 888 777">
                         </div>
                         <div class="field">
                             <label for="ctRole" data-i18n="f_role">Soy…</label>
