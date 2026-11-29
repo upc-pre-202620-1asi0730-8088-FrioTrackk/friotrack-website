@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## Próximo ajuste
+
+- Validación de endpoints públicos antes de cualquier solicitud del navegador; los valores inseguros mantienen el formulario en modo demostración.
+- Solicitudes comerciales anónimas con el idioma seleccionado y sin credenciales del navegador.
+- Carga diferida del reproductor de YouTube y comprobación de sintaxis JavaScript en CI.
+
 ## 0.2.0 — 13 de noviembre de 2026
 
 - Inglés por defecto, con prioridad para el idioma explícito de la URL y la preferencia guardada; locales `en-US` y `es-419`.
