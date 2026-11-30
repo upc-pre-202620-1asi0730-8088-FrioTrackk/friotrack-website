@@ -1,4 +1,3 @@
-/* Keep public configuration from accidentally turning into a script or credential URL. */
 (function () {
   'use strict';
 
