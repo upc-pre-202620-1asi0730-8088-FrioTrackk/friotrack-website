@@ -16,7 +16,7 @@ La versión AV2 está publicada en GitHub Pages y Azure. El [recibo de publicaci
 
 El inicio de sesión abre la aplicación por perfil (`coordinator` o `cargo-client`) conservando el idioma (`es` o `en`). El registro público conduce a una cuenta de cliente de carga. La API decide los permisos; seleccionar un perfil en un enlace no otorga acceso de coordinador. La landing no solicita ni guarda contraseñas.
 
-El panel del héroe utiliza **datos simulados**. Los planes son referenciales y las metas no representan resultados comerciales medidos. El formulario de contacto es una demostración mientras `contactEndpoint` sea `null`: avisa antes de introducir datos y no envía ni guarda la solicitud. Cuando se configure un receptor real, solo se informa recepción ante una respuesta HTTP satisfactoria; un error conserva los campos y permite reintentar.
+El panel del héroe utiliza **datos simulados**. Los planes son referenciales y las metas no representan resultados comerciales medidos. El formulario de contacto es una demostración mientras `contactEndpoint` sea `null`: avisa antes de introducir datos y no envía ni guarda la solicitud. El receptor comercial configurado informa recepción únicamente cuando la API devuelve `202` en JSON tras la aceptación SMTP; un error conserva los campos y permite reintentar.
 
 ## Diseño
 
@@ -68,7 +68,7 @@ El reproductor se crea con `youtube-nocookie.com` después de pulsar Reproducir 
 
 Publica los HTML, `assets/` e `i18n/` en `/landing/` del hosting estático, preservando los archivos de la SPA en la raíz. El sitio también está publicado en GitHub Pages.
 
-La recepción de contactos, los sensores físicos y los pagos requieren servicios que este sitio no implementa. El texto de términos tiene carácter informativo dentro del proyecto académico.
+La recepción de contactos utiliza la API y su proveedor SMTP. Los sensores físicos y los pagos requieren servicios que este sitio no implementa. El texto de términos tiene carácter informativo dentro del proyecto académico.
 
 ## Flujo de trabajo con Git (GitFlow)
 

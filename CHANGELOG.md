@@ -1,6 +1,8 @@
 # Registro de cambios
 
-## Próximo ajuste
+## 0.2.4 — 30 de noviembre de 2026
+
+- Formulario comercial conectado a la API, aceptación SMTP y tratamiento de datos actualizado.
 
 - Validación de endpoints públicos antes de cualquier solicitud del navegador; los valores inseguros mantienen el formulario en modo demostración.
 - Solicitudes comerciales anónimas con el idioma seleccionado y sin credenciales del navegador.
