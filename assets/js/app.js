@@ -219,8 +219,10 @@
         credentials: 'omit',
         headers: { 'Accept': 'application/json', 'Accept-Language': FT.locale, 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
-      }).then(function (response) {
-        if (!response.ok) throw new Error('contact-rejected');
+      }).then(async function (response) {
+        if (response.status !== 202 || !(response.headers.get('content-type') || '').includes('application/json')) throw new Error('contact-rejected');
+        var result = await response.json();
+        if (typeof result.message !== 'string' || !result.message.trim()) throw new Error('contact-rejected');
         done();
       }).catch(function () {
         contactError.hidden = false;
