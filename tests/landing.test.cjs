@@ -131,6 +131,7 @@ test('a published video loads a privacy-domain iframe only after its play button
     card.button.click();card.button.click();
     assert.equal(context.created.length, 1);
     assert.equal(context.created[0].src, 'https://www.youtube-nocookie.com/embed/abcdefghijk?hl=en&cc_lang_pref=en');
+    assert.equal(context.created[0].loading, 'lazy');
     assert.equal(card.button.hidden, true);
     context.changeLanguage('es');
     assert.equal(context.created[0].title, 'es:videos_product_title');
@@ -157,4 +158,14 @@ test('the production configuration uses the published product video without samp
   assert.equal(new URL(context.window.FT_CONFIG.videos.product.streamUrl).hostname, 'upcedupe-my.sharepoint.com');
   assert.equal(context.window.FT_CONFIG.videos.team.youtubeUrl, 'https://youtu.be/KHjfFKsW7j0');
   assert.equal(context.window.FT_CONFIG.contactEndpoint, null);
+});
+
+test('public endpoint validation accepts HTTPS services and local development only', () => {
+  const context = { window: {}, URL };
+  vm.createContext(context);
+  vm.runInContext(script('assets/js/public-endpoints.js'), context);
+  const endpoint = context.window.FT_PUBLIC.httpsEndpoint;
+  assert.equal(endpoint('https://api.example.test/contact'), 'https://api.example.test/contact');
+  assert.equal(endpoint('http://localhost:5080/api/commercial-contacts'), 'http://localhost:5080/api/commercial-contacts');
+  for (const value of [null, '', 'javascript:alert(1)', 'http://api.example.test/contact', 'https://user:pass@api.example.test/contact', 'https://api.example.test:8443/contact']) assert.equal(endpoint(value), null);
 });

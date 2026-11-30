@@ -17,4 +17,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Check JavaScript syntax
+        shell: bash
+        run: find assets/js i18n -type f -name '*.js' -print0 | xargs -0 -n1 node --check
       - run: node --test tests/landing.test.cjs

@@ -6,7 +6,7 @@
   /* ---------- Configuración editable ---------- */
   // Precios referenciales en soles (PEN). Anual = 10 meses (2 meses gratis).
   var PLANS = window.FT_CONFIG.plans;
-  var CONTACT_ENDPOINT = window.FT_CONFIG.contactEndpoint;
+  var CONTACT_ENDPOINT = window.FT_PUBLIC.httpsEndpoint(window.FT_CONFIG.contactEndpoint);
 
   var FT = window.FT;
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -216,7 +216,8 @@
       form.setAttribute('aria-busy', 'true');
       fetch(CONTACT_ENDPOINT, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        credentials: 'omit',
+        headers: { 'Accept': 'application/json', 'Accept-Language': FT.locale, 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       }).then(function (response) {
         if (!response.ok) throw new Error('contact-rejected');

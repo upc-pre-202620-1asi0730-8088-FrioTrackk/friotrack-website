@@ -41,6 +41,7 @@
       iframe.title = window.FT.t('videos_' + kind + '_title');
       iframe.allow = 'encrypted-media; picture-in-picture; fullscreen';
       iframe.allowFullscreen = true;
+      iframe.loading = 'lazy';
       iframe.referrerPolicy = 'strict-origin-when-cross-origin';
       iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-presentation');
       player.appendChild(iframe);
