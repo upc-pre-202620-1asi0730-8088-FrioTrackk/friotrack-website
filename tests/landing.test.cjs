@@ -149,12 +149,12 @@ test('starting a video in Spanish requests Spanish player controls and captions 
 
 test('the production configuration uses the published product video and the configured commercial contact endpoint', () => {
   const context = { window: {} };vm.createContext(context);vm.runInContext(script('assets/js/config.js'), context);
-  assert.equal(context.window.FT_CONFIG.videos.product.youtubeUrl, 'https://youtu.be/t8ZrSPgQvr0');
+  assert.equal(context.window.FT_CONFIG.videos.product.youtubeUrl, 'https://www.youtube.com/watch?v=UcrAfD1u2oQ');
   const product = videoContext(context.window.FT_CONFIG.videos.product.youtubeUrl, null);
   assert.equal(product.section.hidden, false);
   assert.equal(product.created.length, 0);
   product.cards[0].button.click();
-  assert.equal(product.created[0].src, 'https://www.youtube-nocookie.com/embed/t8ZrSPgQvr0?hl=en&cc_lang_pref=en');
+  assert.equal(product.created[0].src, 'https://www.youtube-nocookie.com/embed/UcrAfD1u2oQ?hl=en&cc_lang_pref=en');
   assert.equal(new URL(context.window.FT_CONFIG.videos.product.streamUrl).hostname, 'upcedupe-my.sharepoint.com');
   assert.equal(context.window.FT_CONFIG.videos.team.youtubeUrl, 'https://youtu.be/KHjfFKsW7j0');
   assert.equal(context.window.FT_CONFIG.contactEndpoint, 'https://friotrack-api-bce6db1b.azurewebsites.net/api/commercial-contacts');
