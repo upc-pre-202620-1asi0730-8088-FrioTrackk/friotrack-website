@@ -62,7 +62,7 @@ Edita `assets/js/config.js` para cambiar `applicationUrl`, `contactEndpoint` o l
 
 ### Videos de producto y equipo
 
-`videos.product.youtubeUrl` y `videos.team.youtubeUrl` aceptan únicamente enlaces HTTPS de YouTube con un identificador válido. La configuración contiene los videos publicados de AV2; cada tarjeta se muestra cuando su URL es válida. `streamUrl` permite registrar la referencia institucional que se incorporará al reporte; no se incrusta el Stream privado en el sitio público.
+`videos.product.youtubeUrl` y `videos.team.youtubeUrl` aceptan únicamente enlaces HTTPS de YouTube con un identificador válido. La configuración contiene el About-the-Product de TB2 y el About-the-Team de AV2; cada tarjeta se muestra cuando su URL es válida. `streamUrl` permite registrar la referencia institucional que se incorporará al reporte; no se incrusta el Stream privado en el sitio público.
 
 El reproductor se crea con `youtube-nocookie.com` después de pulsar Reproducir y usa carga diferida. No se cargan iframes vacíos ni videos de ejemplo. Los títulos y botones son bilingües. La visibilidad de cada tarjeta depende de que su enlace de configuración sea válido.
 
