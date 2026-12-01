@@ -71,7 +71,14 @@
   $('btnLogin').addEventListener('click', function () { openModal('login'); });
   $('btnRegister').addEventListener('click', function () { openModal('register'); });
   document.querySelectorAll('.action-register').forEach(function (b) {
-    b.addEventListener('click', function () { openModal('register'); });
+    b.addEventListener('click', function () {
+      var plan = b.closest('[data-plan]')?.dataset.plan;
+      if (plan === 'basic' || plan === 'pro') {
+        var url = new URL(window.FT_CONFIG.applicationUrl);
+        url.hash = '/billing?' + new URLSearchParams({ plan: plan, lang: FT.lang });
+        window.location.assign(url.href);
+      } else openModal('register');
+    });
   });
   $('closeModal').addEventListener('click', closeModal);
   modal.addEventListener('mousedown', function (e) { if (e.target === modal) closeModal(); });
