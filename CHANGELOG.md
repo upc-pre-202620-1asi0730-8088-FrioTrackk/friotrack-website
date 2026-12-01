@@ -1,3 +1,11 @@
+# Changelog
+
+## 0.3.0 - 2026-12-01
+
+- Add organization-scoped subscription and payment demonstrations.
+- Provide versioned terms and PDF downloads.
+- Update the final team video and plan entry points.
+
 # Registro de cambios
 
 ## 0.2.4 — 30 de noviembre de 2026

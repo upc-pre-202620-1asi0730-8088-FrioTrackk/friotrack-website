@@ -156,7 +156,7 @@ test('the production configuration uses the published product video and the conf
   product.cards[0].button.click();
   assert.equal(product.created[0].src, 'https://www.youtube-nocookie.com/embed/UcrAfD1u2oQ?hl=en&cc_lang_pref=en');
   assert.equal(new URL(context.window.FT_CONFIG.videos.product.streamUrl).hostname, 'upcedupe-my.sharepoint.com');
-  assert.equal(context.window.FT_CONFIG.videos.team.youtubeUrl, 'https://youtu.be/KHjfFKsW7j0');
+  assert.equal(context.window.FT_CONFIG.videos.team.youtubeUrl, 'https://www.youtube.com/watch?v=jszhDuml0hE');
   assert.equal(context.window.FT_CONFIG.contactEndpoint, 'https://friotrack-api-bce6db1b.azurewebsites.net/api/commercial-contacts');
 });
 
