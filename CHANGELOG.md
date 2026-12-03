@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1 - 2026-12-03
+
+- Send plan selections to company registration with the chosen billing period.
+- Offer company signup and align the subscription terms.
+
 ## 0.3.0 - 2026-12-01
 
 - Add organization-scoped subscription and payment demonstrations.
