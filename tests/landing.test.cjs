@@ -6,6 +6,19 @@ const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
 const script = name => fs.readFileSync(path.join(root, name), 'utf8');
 
+test('plan checkout registers a company and preserves annual pricing and language',()=>{
+  const context={window:{},URL,URLSearchParams};vm.createContext(context);
+  vm.runInContext(script('assets/js/public-endpoints.js'),context);
+  for(const plan of ['basic','pro']) for(const lang of ['es','en']) {
+    const url=new URL(context.window.FT_PUBLIC.checkoutUrl('https://app.example/',plan,'year',lang));
+    assert.equal(url.hash.split('?')[0],'#/register');
+    const query=new URLSearchParams(url.hash.split('?')[1]);
+    assert.equal(query.get('account'),'company');assert.equal(query.get('role'),'coordinator');
+    assert.equal(query.get('plan'),plan);assert.equal(query.get('period'),'year');assert.equal(query.get('lang'),lang);
+  }
+  assert.throws(()=>context.window.FT_PUBLIC.checkoutUrl('https://app.example/','enterprise','month','es'));
+});
+
 function languageContext({ query = '', saved = null, browser = 'es-PE', hash = '', blockedStorage = false } = {}) {
   const element = { lang: '', getAttribute: () => null };
   const context = { window: {}, URLSearchParams, location: { search: query, hash }, navigator: { language: browser }, console,

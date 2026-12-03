@@ -13,5 +13,13 @@
     }
   }
 
-  window.FT_PUBLIC = Object.freeze({ httpsEndpoint: httpsEndpoint });
+  function checkoutUrl(applicationUrl,plan,period,language) {
+    if (!['basic','pro'].includes(plan)) throw new Error('Invalid plan');
+    var base = httpsEndpoint(applicationUrl);
+    if (!base) throw new Error('Invalid application URL');
+    var url = new URL(base);
+    url.hash = '/register?' + new URLSearchParams({account:'company',role:'coordinator',plan:plan,period:period==='year'?'year':'month',lang:language==='es'?'es':'en'});
+    return url.href;
+  }
+  window.FT_PUBLIC = Object.freeze({ httpsEndpoint: httpsEndpoint, checkoutUrl: checkoutUrl });
 })();

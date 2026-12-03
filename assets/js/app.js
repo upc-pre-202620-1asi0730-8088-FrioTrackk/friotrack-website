@@ -47,6 +47,7 @@
     document.querySelectorAll('[data-app-route]').forEach(function (link) {
       var url = new URL(window.FT_CONFIG.applicationUrl);
       var query = new URLSearchParams({ role: link.dataset.appRole, lang: FT.lang });
+      if (link.dataset.appRoute === 'register' && link.dataset.appRole === 'coordinator') query.set('account','company');
       url.hash = '/' + link.dataset.appRoute + '?' + query.toString();
       link.href = url.href;
     });
@@ -74,9 +75,7 @@
     b.addEventListener('click', function () {
       var plan = b.closest('[data-plan]')?.dataset.plan;
       if (plan === 'basic' || plan === 'pro') {
-        var url = new URL(window.FT_CONFIG.applicationUrl);
-        url.hash = '/billing?' + new URLSearchParams({ plan: plan, lang: FT.lang });
-        window.location.assign(url.href);
+        window.location.assign(window.FT_PUBLIC.checkoutUrl(window.FT_CONFIG.applicationUrl,plan,annual?'year':'month',FT.lang));
       } else openModal('register');
     });
   });

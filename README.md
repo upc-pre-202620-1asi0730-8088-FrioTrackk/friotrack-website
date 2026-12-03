@@ -14,7 +14,7 @@ HTML, CSS y JavaScript puros, sin dependencias ni compilación. Implementa el di
 
 La versión AV2 está publicada en GitHub Pages y Azure. El [recibo de publicación](https://github.com/upc-pre-202620-1asi0730-8088-FrioTrackk/friotrack-webapp/blob/main/docs/redeployment-landing.json) identifica el artefacto y la revisión de fuentes publicados en Azure.
 
-El inicio de sesión abre la aplicación por perfil (`coordinator` o `cargo-client`) conservando el idioma (`es` o `en`). El registro público conduce a una cuenta de cliente de carga. La API decide los permisos; seleccionar un perfil en un enlace no otorga acceso de coordinador. La landing no solicita ni guarda contraseñas.
+El inicio de sesión abre la aplicación por perfil (`coordinator` o `cargo-client`) conservando el idioma (`es` o `en`). El registro permite crear una empresa independiente y su primer coordinador, o una cuenta de cliente de carga por separado. La API decide los permisos; seleccionar un perfil en un enlace no otorga acceso de coordinador. La landing no solicita ni guarda contraseñas.
 
 El panel del héroe utiliza **datos simulados**. Los planes son referenciales y las metas no representan resultados comerciales medidos. El formulario de contacto es una demostración mientras `contactEndpoint` sea `null`: avisa antes de introducir datos y no envía ni guarda la solicitud. El receptor comercial configurado informa recepción únicamente cuando la API devuelve `202` en JSON tras la aceptación SMTP; un error conserva los campos y permite reintentar.
 
@@ -83,4 +83,4 @@ Consulta [CONTRIBUTING.md](CONTRIBUTING.md) para el flujo de revisión y release
 
 La página de términos y privacidad identifica el uso académico, los datos y los servicios externos. El formulario exige aceptar su tratamiento y conserva el aviso de demostración mientras no exista receptor configurado. Los iconos abren Instagram, el video del producto en YouTube y la organización en GitHub. Instagram enlaza su portal general; no se presenta como un perfil propio de FríoTrack.
 
-Los botones de los planes Básico y Profesional conducen al flujo de suscripciones de la aplicación. El coordinador puede realizar una simulación de pago y consultar su historial; no se realizan cargos reales. Los términos públicos ofrecen PDF en español e inglés.
+Los botones de los planes Básico y Profesional abren el registro de empresa conservando el plan, el periodo y el idioma. La cuenta de coordinador continúa con el resumen de contratación, su confirmación y el historial. La integración financiera continúa fuera del alcance del entorno académico. Los términos públicos ofrecen PDF en español e inglés.
